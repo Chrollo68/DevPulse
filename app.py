@@ -53,11 +53,20 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
 try:
     survey_records, feature_reference = load_responses()
     comparison, experiment_config, evaluation_reports = load_phase2_outputs()
-except (FileNotFoundError, ValueError, OSError, UnicodeError):
-    st.error("The research app could not load or validate a required project artifact.")
+
+except Exception as exc:
+    st.error("DevPulse artifact loading failed.")
+
+    st.write("Error type:", type(exc).__name__)
+    st.write("Error details:", str(exc))
+
+    with st.expander("Technical traceback", expanded=True):
+        st.exception(exc)
+
     st.stop()
 
 tabs = st.tabs(
