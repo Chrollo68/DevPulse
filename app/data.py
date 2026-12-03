@@ -54,11 +54,21 @@ def _read_experiment_config():
         return json.load(config_file)
 
 
-def _load_feature_reference():
-    config = _read_experiment_config()
-    path = (ROOT / config["dataset_path"]).resolve()
+def _resolve_experiment_dataset_path(dataset_path):
+    if not isinstance(dataset_path, str) or not dataset_path:
+        raise ValueError("The saved experiment configuration has an invalid data path.")
+    configured_path = Path(dataset_path.replace("\\", "/"))
+    if configured_path.is_absolute():
+        raise ValueError("The saved experiment configuration has an invalid data path.")
+    path = (ROOT / configured_path).resolve()
     if path.parent != PROCESSED_DATA_DIR.resolve():
         raise ValueError("The saved experiment configuration has an invalid data path.")
+    return path
+
+
+def _load_feature_reference():
+    config = _read_experiment_config()
+    path = _resolve_experiment_dataset_path(config["dataset_path"])
     reference = _read_csv_required(path)
     if TARGET_COLUMN not in reference or len(reference) != config["rows"]:
         raise ValueError("The saved experiment input failed an internal validation check.")

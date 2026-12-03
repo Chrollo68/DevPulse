@@ -1,6 +1,6 @@
 {
   "experiment": "Phase 2 synthetic-only Q32 classifier comparison",
-  "dataset_path": "data\\processed\\synthetic_responses.csv",
+  "dataset_path": "data/processed/synthetic_responses.csv",
   "dataset_sha256": "b6c7d7adc60377ec8b50ef817448970b02b7f3138ba53b30526e83d1fc1937f2",
   "provenance": "Synthetic - generated for demonstration/testing",
   "rows": 189,

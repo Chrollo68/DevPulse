@@ -149,7 +149,7 @@ def run_experiment(
     test_size=TEST_SIZE,
 ):
     """Train and evaluate all classifiers using the synthetic CSV only."""
-    data_path = Path(data_path)
+    data_path = Path(str(data_path).replace("\\", "/"))
     if not data_path.is_file():
         raise FileNotFoundError("Synthetic dataset not found: {}".format(data_path))
     if not 0 < test_size < 1:
@@ -226,9 +226,14 @@ def run_experiment(
     metrics_dir.mkdir(parents=True, exist_ok=True)
     reports_dir.mkdir(parents=True, exist_ok=True)
 
+    try:
+        dataset_path = data_path.resolve().relative_to(output_root.resolve()).as_posix()
+    except ValueError:
+        dataset_path = data_path.resolve().as_posix()
+
     config = {
         "experiment": "Phase 2 synthetic-only Q32 classifier comparison",
-        "dataset_path": str(data_path),
+        "dataset_path": dataset_path,
         "dataset_sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),
         "provenance": SYNTHETIC_SOURCE,
         "rows": int(len(responses)),

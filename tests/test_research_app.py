@@ -15,6 +15,7 @@ from app.data import (
     METRICS_DIR,
     MODEL_DIR,
     MODEL_NAMES,
+    _resolve_experiment_dataset_path,
     load_phase2_outputs,
     load_responses,
 )
@@ -53,6 +54,21 @@ def _sample_questionnaire_payload():
 
 
 class ResearchAppTests(unittest.TestCase):
+    def test_experiment_dataset_path_resolves_posix_and_windows_separators(self):
+        expected = ROOT / "data" / "processed" / "synthetic_responses.csv"
+        for configured_path in (
+            "data/processed/synthetic_responses.csv",
+            "data\\processed\\synthetic_responses.csv",
+        ):
+            with self.subTest(configured_path=configured_path):
+                self.assertEqual(
+                    _resolve_experiment_dataset_path(configured_path),
+                    expected.resolve(),
+                )
+
+        with self.assertRaises(ValueError):
+            _resolve_experiment_dataset_path("../processed/synthetic_responses.csv")
+
     def test_dashboard_source_contains_no_private_classification_labels(self):
         source_files = [ROOT / "app.py", *sorted((ROOT / "app").glob("*.py"))]
         source = "\n".join(path.read_text(encoding="utf-8") for path in source_files)
