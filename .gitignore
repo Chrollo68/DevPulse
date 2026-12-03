@@ -12,3 +12,4 @@ outputs/reports/**/*.json
 .PROJECT_DOCUMENT.md
 .requirements.txt
 .ai_agent_productivity_200_responses.xlsx
+.dataset_summary.json
