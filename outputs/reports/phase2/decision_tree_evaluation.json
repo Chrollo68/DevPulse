@@ -1,0 +1,99 @@
+{
+  "model": "decision_tree",
+  "accuracy": 0.3684210526315789,
+  "macro_precision": 0.26143790849673204,
+  "macro_recall": 0.26,
+  "macro_f1": 0.25218253968253973,
+  "target_column": "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",
+  "evaluation_rows": 38,
+  "labels": [
+    "Much Lower",
+    "Slightly Lower",
+    "About the Same",
+    "Slightly Higher",
+    "Much Higher"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      3,
+      3,
+      1
+    ],
+    [
+      0,
+      3,
+      2,
+      9,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      3,
+      1
+    ]
+  ],
+  "classification_report": {
+    "Much Lower": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "Slightly Lower": {
+      "precision": 0.1111111111111111,
+      "recall": 0.2,
+      "f1-score": 0.14285714285714285,
+      "support": 5.0
+    },
+    "About the Same": {
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.3333333333333333,
+      "support": 9.0
+    },
+    "Slightly Higher": {
+      "precision": 0.5294117647058824,
+      "recall": 0.6,
+      "f1-score": 0.5625,
+      "support": 15.0
+    },
+    "Much Higher": {
+      "precision": 0.3333333333333333,
+      "recall": 0.16666666666666666,
+      "f1-score": 0.2222222222222222,
+      "support": 6.0
+    },
+    "accuracy": 0.3684210526315789,
+    "macro avg": {
+      "precision": 0.26143790849673204,
+      "recall": 0.26,
+      "f1-score": 0.25218253968253973,
+      "support": 38.0
+    },
+    "weighted avg": {
+      "precision": 0.35517715858273136,
+      "recall": 0.3684210526315789,
+      "f1-score": 0.3548715538847118,
+      "support": 38.0
+    }
+  },
+  "interpretation_note": "Synthetic-only holdout result; it is not evidence of real-world predictive accuracy."
+}

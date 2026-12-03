@@ -1,0 +1,38 @@
+{
+  "experiment": "Phase 2 synthetic-only Q32 classifier comparison",
+  "target_column": "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",
+  "random_state": 42,
+  "test_rows": 38,
+  "provenance": "Synthetic - generated for demonstration/testing",
+  "results": [
+    {
+      "model": "dummy_most_frequent",
+      "accuracy": 0.39473684210526316,
+      "macro_precision": 0.07894736842105263,
+      "macro_recall": 0.2,
+      "macro_f1": 0.11320754716981132
+    },
+    {
+      "model": "logistic_regression",
+      "accuracy": 0.4473684210526316,
+      "macro_precision": 0.35666666666666663,
+      "macro_recall": 0.3377777777777778,
+      "macro_f1": 0.3332178932178932
+    },
+    {
+      "model": "decision_tree",
+      "accuracy": 0.3684210526315789,
+      "macro_precision": 0.26143790849673204,
+      "macro_recall": 0.26,
+      "macro_f1": 0.25218253968253973
+    },
+    {
+      "model": "random_forest",
+      "accuracy": 0.4473684210526316,
+      "macro_precision": 0.3646551724137931,
+      "macro_recall": 0.2733333333333333,
+      "macro_f1": 0.24591291061879295
+    }
+  ],
+  "interpretation_note": "These synthetic-only results are for pipeline experimentation and do not demonstrate real-world predictive accuracy."
+}

@@ -1,0 +1,162 @@
+{
+  "experiment": "Phase 2 synthetic-only Q32 classifier comparison",
+  "dataset_path": "data\\processed\\synthetic_responses.csv",
+  "dataset_sha256": "b6c7d7adc60377ec8b50ef817448970b02b7f3138ba53b30526e83d1fc1937f2",
+  "provenance": "Synthetic - generated for demonstration/testing",
+  "rows": 189,
+  "target_column": "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",
+  "random_state": 42,
+  "test_size": 0.2,
+  "stratified": true,
+  "train_rows": 151,
+  "test_rows": 38,
+  "class_order": [
+    "Much Lower",
+    "Slightly Lower",
+    "About the Same",
+    "Slightly Higher",
+    "Much Higher"
+  ],
+  "class_counts": {
+    "Slightly Higher": 73,
+    "About the Same": 47,
+    "Much Higher": 31,
+    "Slightly Lower": 25,
+    "Much Lower": 13
+  },
+  "train_class_counts": {
+    "Slightly Higher": 58,
+    "About the Same": 38,
+    "Much Higher": 25,
+    "Slightly Lower": 20,
+    "Much Lower": 10
+  },
+  "test_class_counts": {
+    "Slightly Higher": 15,
+    "About the Same": 9,
+    "Much Higher": 6,
+    "Slightly Lower": 5,
+    "Much Lower": 3
+  },
+  "excluded_features": [
+    "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",
+    "Timestamp",
+    "response_source",
+    "12. AI coding agents reduce the time required to complete programming tasks.",
+    "13. AI coding agents allow me to complete more programming tasks in the same amount of time.",
+    "14. AI coding agents help me solve programming problems faster.",
+    "15. AI coding agents reduce repetitive programming work.",
+    "31. Overall, how effective are AI coding agents for software development?",
+    "33. Compared with manually written code, how would you rate the quality of AI-assisted code?"
+  ],
+  "input_features": [
+    "1. What is your current role?",
+    "2. How many years of programming experience do you have?",
+    "3. Which programming areas do you have experience with?",
+    "4. How would you rate your overall programming skill?",
+    "5. How frequently do you work on programming projects?",
+    "6. Have you used AI tools for programming?",
+    "7. Which AI coding tools have you used?",
+    "8. How frequently do you use AI for programming?",
+    "9. How frequently do you use AI agents capable of performing multiple coding tasks autonomously?",
+    "10. What do you mainly use AI coding tools for?",
+    "11. How much of your programming work is currently assisted by AI?",
+    "16. AI-generated code generally meets my functional requirements.",
+    "17. AI assistance improves the quality of my final code.",
+    "18. AI-generated code is generally maintainable and understandable.",
+    "19. AI coding agents frequently generate code containing errors or bugs.",
+    "20. I need to significantly modify AI-generated code before using it.",
+    "21. I verify AI-generated code before integrating it into my project.",
+    "22. AI coding tools help me understand unfamiliar programming concepts.",
+    "23. AI assistance helps me learn new technologies faster.",
+    "24. AI coding agents have improved my problem-solving ability.",
+    "25. I trust AI-generated code to be technically correct.",
+    "26. I can identify when AI-generated code is incorrect.",
+    "27. I feel dependent on AI tools when solving programming problems.",
+    "28. Excessive use of AI coding agents may reduce a developer's programming skills.",
+    "29. I would be comfortable solving a programming problem without AI assistance.",
+    "30. Human review is necessary when using AI coding agents.",
+    "34. How much would you trust an AI coding agent to independently implement a small software feature?",
+    "35. How much would you trust an AI coding agent to independently implement a complete software feature?",
+    "36. Do you believe AI coding agents improve overall software development?",
+    "37. What is the biggest advantage of AI coding agents?",
+    "38. What is the biggest limitation or risk of AI coding agents?"
+  ],
+  "categorical_features": [
+    "1. What is your current role?",
+    "2. How many years of programming experience do you have?",
+    "3. Which programming areas do you have experience with?",
+    "5. How frequently do you work on programming projects?",
+    "6. Have you used AI tools for programming?",
+    "7. Which AI coding tools have you used?",
+    "9. How frequently do you use AI agents capable of performing multiple coding tasks autonomously?",
+    "10. What do you mainly use AI coding tools for?",
+    "11. How much of your programming work is currently assisted by AI?",
+    "16. AI-generated code generally meets my functional requirements.",
+    "17. AI assistance improves the quality of my final code.",
+    "18. AI-generated code is generally maintainable and understandable.",
+    "19. AI coding agents frequently generate code containing errors or bugs.",
+    "20. I need to significantly modify AI-generated code before using it.",
+    "21. I verify AI-generated code before integrating it into my project.",
+    "22. AI coding tools help me understand unfamiliar programming concepts.",
+    "23. AI assistance helps me learn new technologies faster.",
+    "24. AI coding agents have improved my problem-solving ability.",
+    "25. I trust AI-generated code to be technically correct.",
+    "26. I can identify when AI-generated code is incorrect.",
+    "27. I feel dependent on AI tools when solving programming problems.",
+    "28. Excessive use of AI coding agents may reduce a developer's programming skills.",
+    "29. I would be comfortable solving a programming problem without AI assistance.",
+    "30. Human review is necessary when using AI coding agents.",
+    "36. Do you believe AI coding agents improve overall software development?",
+    "37. What is the biggest advantage of AI coding agents?",
+    "38. What is the biggest limitation or risk of AI coding agents?"
+  ],
+  "numeric_features": [
+    "4. How would you rate your overall programming skill?",
+    "8. How frequently do you use AI for programming?",
+    "34. How much would you trust an AI coding agent to independently implement a small software feature?",
+    "35. How much would you trust an AI coding agent to independently implement a complete software feature?"
+  ],
+  "preprocessing": {
+    "categorical": [
+      "most-frequent imputation",
+      "one-hot encoding with unknown categories ignored"
+    ],
+    "numeric": [
+      "median imputation",
+      "standard scaling"
+    ],
+    "fit_scope": "training partition only, within sklearn pipelines"
+  },
+  "models": {
+    "dummy_most_frequent": {
+      "strategy": "most_frequent"
+    },
+    "logistic_regression": {
+      "max_iter": 3000,
+      "random_state": 42
+    },
+    "decision_tree": {
+      "random_state": 42
+    },
+    "random_forest": {
+      "n_estimators": 200,
+      "random_state": 42,
+      "n_jobs": 1
+    }
+  },
+  "metrics": [
+    "accuracy",
+    "macro_precision",
+    "macro_recall",
+    "macro_f1",
+    "confusion_matrix"
+  ],
+  "scikit_learn_version": "1.9.1",
+  "limitations": [
+    "All 189 records are synthetic; results do not demonstrate real-world predictive accuracy.",
+    "The 38-row test partition is small; its least common class has only a few test examples.",
+    "Survey answers may be correlated or synthetic-generation-consistent even after target-adjacent fields are excluded.",
+    "A single random holdout is not a robust estimate of performance on new populations."
+  ]
+}

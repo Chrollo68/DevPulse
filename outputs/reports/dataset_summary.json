@@ -1,0 +1,13 @@
+{
+  "total_responses": 200,
+  "genuine_responses": 11,
+  "synthetic_responses": 189,
+  "target_question": "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",
+  "genuine_target_distribution": {
+    "Slightly Higher": 5,
+    "About the Same": 3,
+    "Much Higher": 2,
+    "Slightly Lower": 1
+  },
+  "interpretation_note": "Use genuine responses for descriptive reporting. Synthetic records are for testing and demonstration only, not evidence about real developers."
+}

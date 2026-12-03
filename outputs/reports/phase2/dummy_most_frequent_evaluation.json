@@ -1,0 +1,99 @@
+{
+  "model": "dummy_most_frequent",
+  "accuracy": 0.39473684210526316,
+  "macro_precision": 0.07894736842105263,
+  "macro_recall": 0.2,
+  "macro_f1": 0.11320754716981132,
+  "target_column": "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",
+  "evaluation_rows": 38,
+  "labels": [
+    "Much Lower",
+    "Slightly Lower",
+    "About the Same",
+    "Slightly Higher",
+    "Much Higher"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      0
+    ]
+  ],
+  "classification_report": {
+    "Much Lower": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "Slightly Lower": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "About the Same": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "Slightly Higher": {
+      "precision": 0.39473684210526316,
+      "recall": 1.0,
+      "f1-score": 0.5660377358490566,
+      "support": 15.0
+    },
+    "Much Higher": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "accuracy": 0.39473684210526316,
+    "macro avg": {
+      "precision": 0.07894736842105263,
+      "recall": 0.2,
+      "f1-score": 0.11320754716981132,
+      "support": 38.0
+    },
+    "weighted avg": {
+      "precision": 0.15581717451523547,
+      "recall": 0.39473684210526316,
+      "f1-score": 0.2234359483614697,
+      "support": 38.0
+    }
+  },
+  "interpretation_note": "Synthetic-only holdout result; it is not evidence of real-world predictive accuracy."
+}
