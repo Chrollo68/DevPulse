@@ -1,5 +1,6 @@
 """Load and export the response data from the source workbook."""
 
+import hashlib
 from pathlib import Path
 
 import pandas as pd
@@ -13,6 +14,12 @@ TARGET_COLUMN = (
     "32. Compared with coding without AI, how would you rate your "
     "productivity when using AI coding agents?"
 )
+
+
+def dataset_sha256(dataset_path):
+    """Hash CSV contents consistently across Windows and POSIX line endings."""
+    content = Path(dataset_path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def workbook_sheets(workbook_path):

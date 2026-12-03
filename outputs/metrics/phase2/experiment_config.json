@@ -1,7 +1,7 @@
 {
   "experiment": "Phase 2 synthetic-only Q32 classifier comparison",
   "dataset_path": "data/processed/synthetic_responses.csv",
-  "dataset_sha256": "b6c7d7adc60377ec8b50ef817448970b02b7f3138ba53b30526e83d1fc1937f2",
+  "dataset_sha256": "4a48ecf636abba831e7bc9617c5a6347c1054b02cff75e42f1c50a3ecd68ff8d",
   "provenance": "Synthetic - generated for demonstration/testing",
   "rows": 189,
   "target_column": "32. Compared with coding without AI, how would you rate your productivity when using AI coding agents?",

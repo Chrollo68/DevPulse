@@ -25,6 +25,7 @@ from src.data_loader import (
     SOURCE_COLUMN,
     SYNTHETIC_SOURCE,
     TARGET_COLUMN,
+    dataset_sha256,
 )
 from src.survey_storage import (
     ALL_QUESTION_SPECS,
@@ -54,6 +55,20 @@ def _sample_questionnaire_payload():
 
 
 class ResearchAppTests(unittest.TestCase):
+    def test_dataset_sha256_is_stable_across_csv_line_endings(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            lf_path = Path(tmpdir) / "dataset-lf.csv"
+            crlf_path = Path(tmpdir) / "dataset-crlf.csv"
+            lf_path.write_bytes(b"feature,target\nalpha,yes\n")
+            crlf_path.write_bytes(b"feature,target\r\nalpha,yes\r\n")
+            self.assertEqual(dataset_sha256(lf_path), dataset_sha256(crlf_path))
+
+            changed_path = Path(tmpdir) / "dataset-changed.csv"
+            changed_path.write_bytes(b"feature,target\nalpha,no\n")
+            self.assertNotEqual(
+                dataset_sha256(lf_path), dataset_sha256(changed_path)
+            )
+
     def test_experiment_dataset_path_resolves_posix_and_windows_separators(self):
         expected = ROOT / "data" / "processed" / "synthetic_responses.csv"
         for configured_path in (

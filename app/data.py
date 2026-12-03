@@ -1,6 +1,5 @@
 """Cached access to internal research inputs and public-safe survey fields."""
 
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -9,9 +8,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-from src.data_loader import (
-    TARGET_COLUMN,
-)
+from src.data_loader import TARGET_COLUMN, dataset_sha256
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +69,7 @@ def _load_feature_reference():
     reference = _read_csv_required(path)
     if TARGET_COLUMN not in reference or len(reference) != config["rows"]:
         raise ValueError("The saved experiment input failed an internal validation check.")
-    actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+    actual_hash = dataset_sha256(path)
     if actual_hash != config["dataset_sha256"]:
         raise ValueError("The saved experiment input failed an internal integrity check.")
     return reference

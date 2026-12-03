@@ -1,7 +1,6 @@
 """Compare simple classifiers on a stratified synthetic-only Q32 holdout."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -25,7 +24,12 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 
-from src.data_loader import SOURCE_COLUMN, SYNTHETIC_SOURCE, TARGET_COLUMN
+from src.data_loader import (
+    SOURCE_COLUMN,
+    SYNTHETIC_SOURCE,
+    TARGET_COLUMN,
+    dataset_sha256,
+)
 
 
 RANDOM_STATE = 42
@@ -234,7 +238,7 @@ def run_experiment(
     config = {
         "experiment": "Phase 2 synthetic-only Q32 classifier comparison",
         "dataset_path": dataset_path,
-        "dataset_sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),
+        "dataset_sha256": dataset_sha256(data_path),
         "provenance": SYNTHETIC_SOURCE,
         "rows": int(len(responses)),
         "target_column": TARGET_COLUMN,
