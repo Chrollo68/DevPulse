@@ -1,0 +1,5 @@
+model,accuracy,macro_precision,macro_recall,macro_f1
+dummy_most_frequent,0.394737,0.078947,0.200000,0.113208
+logistic_regression,0.447368,0.356667,0.337778,0.333218
+decision_tree,0.368421,0.261438,0.260000,0.252183
+random_forest,0.447368,0.364655,0.273333,0.245913

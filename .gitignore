@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+models/*.joblib
+models/**/*.joblib
+outputs/metrics/*.json
+outputs/metrics/**/*.json
+outputs/charts/*.png
+outputs/charts/**/*.png
+outputs/reports/*.json
+outputs/reports/**/*.json
+.PROJECT_DOCUMENT.md
+.requirements.txt
+.ai_agent_productivity_200_responses.xlsx
